@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Global Preferences
+
+A multi-page application for managing global user preferences using React Context API, TypeScript, and Next.js.
+
+Users can change the application theme, language, and layout. Preferences are saved in localStorage and restored when the application is opened again.
+
+## Features
+
+- Global state management with React Context API
+- Theme selection: Light, Dark, and System
+- Language selection: English, Russian, and Azerbaijani
+- Layout selection: Comfortable, Compact, and Wide
+- Persistent preferences using localStorage
+- Automatic system theme detection
+- Multi-page navigation
+- Responsive layout
+- Reset preferences to defaults
+
+## Technologies
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- React Context API
+- useReducer
+- localStorage
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── about/
+│   ├── dashboard/
+│   ├── profile/
+│   ├── settings/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── layout/
+│   ├── settings/
+│   └── ui/
+├── contexts/
+│   ├── PreferencesContext.tsx
+│   ├── preferences-reducer.ts
+│   └── preferences-types.ts
+├── hooks/
+│   ├── usePreferences.ts
+│   └── useTranslation.ts
+└── lib/
+    ├── storage.ts
+    └── translations.ts
+```
+
+## State Management
+
+The application uses React Context API together with useReducer.
+
+The preferences state contains three properties:
+
+- `theme` — controls the application appearance.
+- `language` — controls the displayed language.
+- `layout` — controls content width and spacing.
+
+State and dispatch are provided through separate contexts.
+
+This separation allows components that only need to dispatch actions to avoid subscribing to state updates.
+
+Custom hooks provide access to preferences and translations without exposing the raw context objects.
+
+## Persistence
+
+Preferences are stored in the browser's localStorage.
+
+When the application starts:
+
+1. The provider loads saved preferences.
+2. The stored data is validated.
+3. Valid preferences are restored.
+4. If no valid data exists, default preferences are used.
+5. Changes are saved back to localStorage.
+
+## Why Context API?
+
+Context API is suitable for application-wide data that many components need to access, such as themes, language settings, and user preferences.
+
+It avoids passing props through multiple component levels and works well with useReducer when state updates follow predictable actions.
+
+## Limitations
+
+Context API is not a complete replacement for every state management solution.
+
+When a context value changes, all components subscribed to that context may re-render. React.memo does not prevent a component from re-rendering when its consumed context changes.
+
+For larger applications with frequent updates, complex state dependencies, or a need for more advanced debugging and middleware, Redux Toolkit or Zustand may be more appropriate.
+
+For this project, Context API is sufficient because preferences are relatively small and change infrequently.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build the
