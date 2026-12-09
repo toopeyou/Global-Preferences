@@ -7,7 +7,7 @@ const stats = [
     change: "+12.5%",
   },
   {
-    title: "sessions",
+    title: "seassions",
     value: "8,492",
     change: "+8.2%",
   },

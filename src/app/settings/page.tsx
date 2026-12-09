@@ -18,12 +18,16 @@ export default function SettingsPage() {
         <div className="grid grid-cols-3 gap-3">
           {(["light", "dark", "system"] as const).map((value) => (
             <button className="rounded-lg border p-3 text-sm font-medium"
-              key={value}onClick={() => setTheme(value)}
-              style={{
-                background:theme === value ? "var(--surface-secondary)" : "var(--surface)",
-                borderColor: theme === value ? "var(--primary)" : "var(--border)",
-                color: "var(--foreground)",
-              }}
+                type="button"
+                aria-pressed={theme === value}
+                onClick={() => setTheme(value)}
+                key={value}
+
+                style={{
+                  background:theme === value ? "var(--surface-secondary)" : "var(--surface)",
+                  borderColor: theme === value ? "var(--primary)" : "var(--border)",
+                  color: "var(--foreground)",
+                }}
             >
               {t(value)}
             </button>
@@ -37,12 +41,15 @@ export default function SettingsPage() {
           borderColor: "var(--border)",
         }}
       >
-        <div>
-          <h3 className="font-semibold">{t("language")}</h3>
+        <div>        
+          <label htmlFor="language">
+           {t("language")}
+          </label>
         </div>
-
-        <select value={language} onChange={(event) => setLanguage(event.target.value as typeof language) }
-          className="w-full rounded-lg border p-3 outline-none"
+        <select value={language}
+          id="language"
+          onChange={(event) => setLanguage(event.target.value as typeof language) }
+          className="w-full rounded-lg border p-3"
           style={{
             background: "var(--surface)",
             color: "var(--foreground)",
@@ -68,6 +75,8 @@ export default function SettingsPage() {
           {(["comfortable", "compact", "wide"] as const).map((value) => (
             <button className="rounded-lg border p-3 text-sm font-medium"
               key={value} onClick={() => setLayout(value)}
+              aria-pressed={layout === value}
+              type="button"
               style={{
                 background: layout === value? "var(--surface-secondary)" : "var(--surface)",
                 borderColor: layout === value ? "var(--primary)": "var(--border)",

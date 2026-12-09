@@ -30,7 +30,7 @@ export default function ProfilePage() {
         <div className="mt-6 space-y-3">
           <p>{t("theme")}: {t(theme)}</p>
           <p>{t("language")}: {language.toUpperCase()}</p>
-          <p>{t("layout")}:: {t(layout)}</p>
+          <p>{t("layout")}: {t(layout)}</p>
         </div>
       </section>
     </div>

@@ -52,10 +52,6 @@ export function PreferencesProvider({children,}: PreferencesProviderProps) {
     },
     []
   );
-  useEffect(() => {
-    if (!isHydrated) return;
-    applyPreferences(state);
-  }, [state, isHydrated, applyPreferences]);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -67,7 +63,26 @@ export function PreferencesProvider({children,}: PreferencesProviderProps) {
     applyPreferences(state);
   }, [state, isHydrated, applyPreferences]);
 
+  useEffect(() => {
+    const media = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    );
+
+    const handleChange = () => {
+      if (state.theme === "system") {
+        applyPreferences(state);
+      }
+    };
+
+    media.addEventListener("change", handleChange);
+
+    return () => {
+      media.removeEventListener("change", handleChange);
+    };
+  }, [state, applyPreferences]);
+
   if (!isHydrated) return null;
+    
   return (
     <StateContext.Provider value={state}>
       <DispatchContext.Provider value={dispatch}>

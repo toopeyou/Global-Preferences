@@ -23,7 +23,7 @@ export const translations = {
     general: "General",
     account: "Account",
     users: "Users",
-    sessions: 'Seassions',
+    seassions: 'Seassions',
     activity: "Activity",
     overviewApplication: "Manage your global preferences from the Settings page. Changes will automatically apply across the application.",
   },

@@ -13,8 +13,7 @@ export default function AboutPage() {
       >
         <h3 className="text-lg font-semibold">Global Preferences</h3>
         <p className="mt-3" style={{ color: "var(--muted)" }}>
-          A multi-page application demonstrating global state
-          management with React Context API.
+         {t('overviewApplication')}
         </p>
 
         <ul className="mt-5 list-inside list-disc space-y-2 text-sm">

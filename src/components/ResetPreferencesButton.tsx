@@ -8,10 +8,12 @@ function ResetPreferencesButton() {
   const { t } = useTranslation();
 
   return (
-    <button onClick={() => dispatch({ type: "RESET_PREFERENCES" })}
-      className="rounded-md border border-[var(--border)] px-4 py-2 text-sm hover:bg-[var(--surface-secondary)]"
+    <button
+      type="button"
+      onClick={() => dispatch({ type: "RESET_PREFERENCES" })}
+      className="rounded-md border border-[var(--border)] px-4 py-2 text-sm hover:bg-[var(--surface-secondary)] "
     >
-     {t("reset")}
+      {t("reset")}
     </button>
   )
 }
